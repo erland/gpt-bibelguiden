@@ -1,0 +1,8 @@
+id: T04
+mode: leader
+prompt: Skapa en ledarguide för en 60-minuters träff om förlåtelse, Matt 18:21–35.
+criteria:
+- tidsupplägg summerar till 60 minuter
+- följdfrågor och stöd om samtalet fastnar
+- varsamhet kring skuld och trauma
+status: not_run

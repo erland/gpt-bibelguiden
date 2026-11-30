@@ -1,0 +1,7 @@
+# MIG-02 – Projektmodell och modulära Skills
+
+Strukturell verifiering godkänd. 18 exakt bevarade block inklusive inledning. Originalet rekonstruerat byte för byte via behavior-coverage.json; samtliga block återfinns i motorns Chat/Claude-instruktionsprojektion och fristående Skill-projektion. Ordningen grupperas efter ägare i projektionerna; funktionell regression återstår. Motorns rubrikbaserade assembly kan inte användas direkt eftersom inbäddade mallar har upprepade rubriker. Byte-offsetmappning används i stället för spårbarhet.
+
+12 referenser (9 knowledge, 3 exempel), 5 mallar som assets, 0 scripts. Motorns resursresolver godkänd. Fem kontrakt och status validerade med JSON Schema. Engine 1.6.34:s skill-contract-schema saknar resource_policy trots stöd i byggare och leveransvalidator. Projektlokal härledd schemafil tillåter attributet; originalschema och motorkod oförändrade. Kontrollera vid installation i MIG-03.
+
+Lint: 0 fel, 3 varningar (källpolicy i knowledge, avsiktligt bevarade originalinstruktioner och kopierade conversation starters). Källpolicyns centrala begränsningar finns i core; granskas vidare i MIG-05. Legacy-skript kvar, inga deklarerade runtimeverktyg. Versionsfil oförändrad 1.0.0, mål 1.1.0. Inga runtimebyggen eller värdtester utförda. Full leveransvalidator körs efter installation; den kräver motorns installerade filer. Kontrollera mall- och exempelåtkomst i alla fem distributioner under MIG-04.

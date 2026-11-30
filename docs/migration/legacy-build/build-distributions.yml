@@ -1,0 +1,79 @@
+name: Build distributions
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install validation dependencies
+        run: python3 -m pip install PyYAML
+
+      - name: Resolve version
+        id: version
+        shell: bash
+        run: |
+          if [[ "${{ github.event_name }}" == "release" ]]; then
+            tag='${{ github.event.release.tag_name }}'
+            if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([+-][0-9A-Za-z.-]+)?$ ]]; then
+              echo "Ogiltig release-tagg: $tag. Förväntar v<semver>, t.ex. v1.1.0." >&2
+              exit 1
+            fi
+            version="${tag#v}"
+          else
+            version="$(tr -d '[:space:]' < VERSION)"
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Bygger version $version"
+
+      - name: Validate GPT Builder 1.5 canonical contract
+        run: python3 scripts/validate_gpt_builder_1_5_contract.py
+
+      - name: Validate Claude and OpenCode compatibility
+        run: python3 scripts/validate_claude_opencode_compatibility.py
+
+      - name: Validate OpenAI Plugin compatibility
+        run: python3 scripts/validate_openai_plugin_compatibility.py
+
+      - name: Validate runtime distribution registry
+        run: python3 scripts/validate_runtime_distribution_registry.py
+
+      - name: Final GPT Builder 1.5 migration gate
+        run: python3 scripts/validate_gpt_builder_1_5_migration.py
+
+      - name: Build distributions
+        run: python3 scripts/build_distributions.py --version '${{ steps.version.outputs.version }}'
+
+      - name: Validate distributions
+        run: python3 scripts/validate_distributions.py --version '${{ steps.version.outputs.version }}'
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: bibelguiden-distributions-v${{ steps.version.outputs.version }}
+          path: dist/*.zip
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Attach assets to GitHub Release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload '${{ github.event.release.tag_name }}' dist/*.zip --clobber

@@ -1,0 +1,3 @@
+# Historik – arkitektur 1.5.0 (ej aktiv)
+
+Dessa filer är bevarade oförändrade som historiska bevis, inte aktiva bygg- eller valideringskontrakt. Historiska sökvägar avser det ursprungliga projektet (se även `docs/migration/discovery.json` från projektroten). De gamla skripten kräver monolitisk instruktion, version 1.0.0 eller inaktiva runtimes och ska inte köras i den nya modellen. Originalprojektets kompletta baseline finns i ursprungs-ZIP/Git. Originalinstruktioner ligger kvar under `gpt/` och `assistant/` för spårbarhet; aktuell beteendekälla är `canonical/`. Ersatta byggskript från MIG-03 ligger kvar under `docs/migration/legacy-build/`.

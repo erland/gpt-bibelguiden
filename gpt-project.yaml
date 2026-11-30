@@ -2,13 +2,46 @@ schema_version: 1
 project:
   id: bibelguiden
   name: Bibelguiden
-  profile: guided_study_assistant
-
+  language: sv
+  description: Pedagogisk assistent för bibelstudier, smågrupper, självstudier och
+    bibelstudieböcker.
 instructions:
-  canonical: assistant/instructions.md
+  mode: modular_skills
+  canonical: canonical/core.md
+  core: canonical/core.md
   legacy_source: gpt/instructions.md
   preserve_legacy_source_byte_identical: true
-
+skills:
+  contract_version: 1
+  schema: schemas/skill-contract-explicit.schema.json
+  mode: explicit
+  resource_policy: explicit
+  definitions:
+  - id: bibelstudier
+    name: bibelstudier
+    description: Skapa och transformera bibelstudiematerial för smågrupp, självstudie,
+      studiebok, ledare och ungdom/familj.
+    source: canonical/skills/bibelstudier/behavior.md
+    references:
+    - examples/example-book-outline.md
+    - examples/example-personal-study.md
+    - examples/example-small-group-study.md
+    - knowledge/bible-link-guide.md
+    - knowledge/dialogdriven-start.md
+    - knowledge/leader-material-guidelines.md
+    - knowledge/output-contract.md
+    - knowledge/source-policy.md
+    - knowledge/study-levels-and-profiles.md
+    - knowledge/study-modes.md
+    - knowledge/theological-balance.md
+    - knowledge/translation-and-parallel-text-rules.md
+    assets:
+    - templates/bible-study-book-template.md
+    - templates/personal-study-template.md
+    - templates/session-template.md
+    - templates/small-group-study-template.md
+    - templates/transform-template.md
+    scripts: []
 knowledge_architecture:
   canonical_root: knowledge
   expected_files: 9
@@ -16,59 +49,187 @@ knowledge_architecture:
   expected_templates: 5
   examples_root: examples
   expected_examples: 3
-
+capabilities:
+  contract_version: 1
+  schema: schemas/capability-contract.schema.json
+  recommendation_mode: explicit
+  requirements:
+    web:
+      level: optional
+    code_execution:
+      level: not_required
+    persistent_state:
+      level: not_required
+    external_tools:
+      level: not_required
+    shell:
+      level: not_required
+    image_generation:
+      level: not_required
+    structured_data:
+      level: optional
+    filesystem:
+      read: optional
+      write: optional
+artifacts:
+  contract_version: 1
+  schema: schemas/artifact-contract.schema.json
+  outputs:
+    study_markdown:
+      kind: document
+      format: markdown
+      requirement: optional
+      persistence: persistent
+      multiplicity: many
+workspace_state:
+  contract_version: 1
+  schema: schemas/workspace-state-contract.schema.json
+  workspace:
+    requirement: optional
+    persistence: preferred
+    portable: true
+    separate_from_assistant: true
+  state:
+    requirement: optional
+    persistence: ephemeral
+    authority: conversation
+    conversation_fallback: true
+tools:
+  contract_version: 1
+  schema: schemas/tool-contract.schema.json
+  tools: []
+model_robustness:
+  profile: guided
+  separate_model_instructions: false
+  prefer_deterministic_validation: true
+  max_core_policy_hops: 1
+structure:
+  conversation_starters:
+    path: canonical/conversation-starters
+  runtime_policy:
+    path: runtime-policy
+  schemas:
+    path: schemas
+  templates:
+    path: templates
+  knowledge:
+    path: knowledge
+  scripts:
+    path: scripts
 runtime:
   chat_zip:
     enabled: true
-  custom_gpt:
-    enabled: true
-    instruction:
-      source: assistant/instructions.md
-      packaging_path: gpt/instructions.md
-      legacy_packaging_path_only: true
-      max_characters: 8000
-    knowledge:
-      strategy: exact_tree
-      expected_files: 9
-    templates:
-      expected_files: 5
-    examples:
-      expected_files: 3
+    role: peer_distribution
+    bundle_distribution_engine: false
+    start_here_template: templates/START-HERE.chat.md.tpl
   claude:
-    enabled: false
-    compatibility: equivalent
-    activation: not_active
-    blocker: distribution_and_regression_not_implemented
-    assessment: docs/claude-opencode-compatibility.md
+    enabled: true
+    role: peer_distribution
+    mode: claude_project
+    project:
+      instructions: project/instructions.md
+      knowledge: project/knowledge
+      runtime_contract: project/runtime-contract.json
+    templates:
+      readme: templates/README.claude.md.tpl
+    validation:
+      require_instructions: true
+      require_runtime_contract: true
   opencode:
+    enabled: true
+    role: peer_distribution
+    mode: opencode_workspace
+    layout:
+      instructions: AGENTS.md
+      config: opencode.json
+      tools: .opencode/tools
+      runtime_scripts: scripts
+      runtime_contract: .opencode/runtime-contract.json
+      knowledge: knowledge
+    templates:
+      readme: templates/README.opencode.md.tpl
+    skills:
+      enabled: true
+      directory: .opencode/skills
+    validation:
+      require_agents_md: true
+      require_runtime_contract: true
+  plugin:
+    enabled: true
+    role: peer_distribution
+    mode: openai_plugin
+    layout:
+      manifest_file: plugin.json
+      skills: skills
+      references: references
+      assets: assets
+      scripts: scripts
+    templates:
+      readme: templates/README.plugin.md.tpl
+    validation:
+      require_manifest: true
+      require_skill: true
+      require_skill_frontmatter: true
+  primary: none
+  custom_gpt:
     enabled: false
-    compatibility: equivalent
-    activation: not_active
-    blocker: distribution_and_regression_not_implemented
-    assessment: docs/claude-opencode-compatibility.md
-  openai_plugin:
-    enabled: false
-    compatibility: equivalent
-    status: assessed_not_active
-    architecture: skills_first
-    activation: not_active
-    blocker: plugin_distribution_and_regression_not_implemented
-    assessment: docs/openai-plugin-compatibility.md
-
-capabilities:
-  critical:
-    - dialog_driven_study_design
-    - bible_reference_and_link_guidance
-    - theological_balance
-    - structured_markdown_study_material
-  important:
-    - translation_notes
-    - parallel_text_guidance
-    - study_mode_transformation
-    - leader_material
-    - optional_web_research
-
+build_system:
+  build_script: scripts/build_distributions.py
+  validation_script: scripts/validate_distributions.py
+  targets:
+  - project
+  - chat
+  - claude_project
+  - claude_skills
+  - opencode
+  - plugin
+  runtime_targets:
+    chat:
+      runtime_id: chatgpt_chat
+      runtime_key: chat_zip
+      builder: chat
+      artifact_type: chat_zip
+      filename_pattern: <project-id>-chat-<version>.zip
+    claude_project:
+      runtime_id: claude_project
+      runtime_key: claude
+      builder: claude
+      artifact_type: claude_project_zip
+      filename_pattern: <project-id>-claude-project-<version>.zip
+    claude_skills:
+      runtime_id: claude_skills
+      runtime_key: claude
+      builder: claude_skills
+      artifact_type: claude_skills_zip
+      filename_pattern: <project-id>-claude-skills-<version>.zip
+    opencode:
+      runtime_id: opencode
+      runtime_key: opencode
+      builder: opencode
+      artifact_type: opencode_zip
+      filename_pattern: <project-id>-opencode-<version>.zip
+    plugin:
+      runtime_id: openai_plugin
+      runtime_key: plugin
+      builder: plugin
+      artifact_type: plugin_zip
+      filename_pattern: <project-id>-plugin-<version>.zip
+  output_root: dist
+  working_root: build
+  deterministic_zip: true
+  manifest: true
+  checksums: sha256
+  project_zip_excludes:
+  - build/**
+  - dist/**
+  - .git/**
+  - '**/__pycache__/**'
+  - '**/.pytest_cache/**'
 release:
   version_file: VERSION
   preserve_current_version: true
   current_version: 1.0.0
+development:
+  plan: docs/migration/PLAN.md
+  status: project-status.yaml
+  human_readable_status: STATUS.md

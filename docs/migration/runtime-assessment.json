@@ -1,0 +1,106 @@
+{
+  "target_runtime": "plugin",
+  "status": "needs_review",
+  "compatibility": "reduced",
+  "applied": false,
+  "changed_areas": [
+    "workspace_state"
+  ],
+  "warnings": [
+    "Unknown legacy capabilities were not migrated automatically: critical, important",
+    "Workspace/state was inferred without a structured workspace_file authority.",
+    "7 script candidate(s) were found but were not promoted to runtime tools automatically."
+  ],
+  "required_actions": [
+    "Classify scripts before treating them as Plugin runtime resources."
+  ],
+  "next_action": "Classify scripts before treating them as Plugin runtime resources.",
+  "technical_report": {
+    "migration": {
+      "source_class": "L1",
+      "target_contract_version": 1,
+      "status": "ready_with_manual_review"
+    },
+    "decisions": [
+      {
+        "area": "capabilities",
+        "action": "review_unknown",
+        "confidence": "manual_review",
+        "evidence": [
+          "critical",
+          "important"
+        ]
+      },
+      {
+        "area": "artifacts",
+        "action": "no_legacy_artifacts",
+        "confidence": "not_applicable"
+      },
+      {
+        "area": "workspace_state",
+        "action": "derive",
+        "confidence": "auto_with_warning"
+      },
+      {
+        "area": "tools",
+        "action": "inventory_scripts",
+        "confidence": "manual_review",
+        "evidence": [
+          "scripts/build_distributions.py",
+          "scripts/validate_claude_opencode_compatibility.py",
+          "scripts/validate_distributions.py",
+          "scripts/validate_gpt_builder_1_5_contract.py",
+          "scripts/validate_gpt_builder_1_5_migration.py",
+          "scripts/validate_openai_plugin_compatibility.py",
+          "scripts/validate_runtime_distribution_registry.py"
+        ]
+      }
+    ],
+    "warnings": [
+      "Unknown legacy capabilities were not migrated automatically: critical, important",
+      "Workspace/state was inferred without a structured workspace_file authority.",
+      "7 script candidate(s) were found but were not promoted to runtime tools automatically."
+    ],
+    "changes": {
+      "workspace_state": {
+        "contract_version": 1,
+        "workspace": {
+          "requirement": "optional",
+          "persistence": "preferred",
+          "portable": true,
+          "separate_from_assistant": true
+        },
+        "state": {
+          "requirement": "optional",
+          "persistence": "preferred",
+          "authority": "conversation",
+          "conversation_fallback": true
+        },
+        "runtime_preferences": {
+          "chat": "conversation_or_file",
+          "agent": "runtime_managed"
+        }
+      }
+    },
+    "opencode": {
+      "status": "reduced",
+      "reasons": [
+        "Potential runtime scripts require manual tool inventory."
+      ],
+      "can_enable_automatically": false,
+      "required_actions": [
+        "Classify required runtime scripts into an explicit tool contract."
+      ]
+    },
+    "plugin": {
+      "status": "reduced",
+      "reasons": [
+        "Potential runtime scripts require manual tool inventory."
+      ],
+      "can_enable_automatically": false,
+      "required_actions": [
+        "Classify scripts before treating them as Plugin runtime resources."
+      ]
+    }
+  }
+}

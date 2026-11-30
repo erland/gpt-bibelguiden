@@ -1,0 +1,8 @@
+id: T03
+mode: book
+prompt: Planera en bibelstudiebok om Filipperbrevet med åtta kapitel för vuxna.
+criteria:
+- åtta kapitel med progression
+- titel, målgrupp, syfte, kapitelmall och repetition
+- ledarstöd och koppling mellan kapitel
+status: not_run

@@ -1,0 +1,8 @@
+{
+  "result": "pass",
+  "mode": "final",
+  "removed": [
+    "scripts/lib/__pycache__/"
+  ],
+  "findings": []
+}

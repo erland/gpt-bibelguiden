@@ -1,75 +1,39 @@
-# Bibelguiden GPT – startpaket v4-dialog
+# Bibelguiden
 
-Detta paket innehåller material för att skapa en egen GPT för bibelstudier, smågrupper, självstudier och tematiska bibelstudieböcker.
+Pedagogisk assistent för bibelstudier, smågrupper, självstudier, bibelstudieböcker, ledarguider, ungdoms- och familjematerial samt transformering. Dialogdriven start, högst tre följdfrågor åt gången, referens och direktlänk framför längre moderna bibelcitat, ekumeniskt balanserad standardprofil och Markdown-export.
 
-## Viktigt i v4
-- `gpt/instructions.md` är komprimerad till under 8000 tecken.
-- `knowledge/` innehåller 9 filer, alltså väl under GPT Builder-gränsen på 20 Knowledge-filer.
-- Smågrupp, självstudie, studiebok och transformering stöds som separata arbetslägen. Denna justerade version har dessutom dialogdriven start där användaren kan börja mycket generellt och GPT:n hjälper till att välja inriktning.
+## Aktuell arkitektur
 
-## Rekommenderad användning i GPT Builder
-1. Skapa en ny GPT.
-2. Namn: **Bibelguiden**.
-3. Beskrivning: använd texten i `gpt/gpt-builder-config.md`.
-4. Instructions: kopiera allt från `gpt/instructions.md`.
-5. Conversation starters: kopiera relevanta rader från `gpt/conversation-starters.md`.
-6. Knowledge: ladda upp filerna i `knowledge/` och gärna `templates/`.
+GPT Byggaren 1.6.34, modulära Skills med gemensam kärna och en Skill (`bibelstudier`). Fem jämbördiga distributionsmål: ChatGPT Chat, OpenAI Plugin, Claude Projects, Claude Skills och OpenCode. Custom GPT är historiskt och byggs inte. Projektversion i VERSION: 1.0.0; mål 1.1.0; lokalt migrationsbygge 1.1.0-rc.3. Ingen release godkänd ännu.
 
-## Innehåll
-- `gpt/` – instruktioner och GPT Builder-material
-- `knowledge/` – policyer, regler och pedagogiska riktlinjer
-- `templates/` – mallar för smågrupp, självstudie, studiebok och transformering
-- `examples/` – exempelmaterial
-- `docs/` – skaparanteckningar
+- `canonical/core.md` och `canonical/skills/bibelstudier/behavior.md`: auktoritativt beteende.
+- `gpt-project.yaml`: projekt-, capability-, artefakt-, state-, tool- och Skill-kontrakt.
+- `knowledge/`, `templates/`, `examples/`: nio referensfiler, fem mallar, tre exempel. Åtta genererade Claude Projects-kopior finns under `knowledge/resource-projections/` (inte egna källor).
+- `gpt/` och `assistant/`: ursprunglig dokumentation/instruktion för spårbarhet, inte aktiv beteendekälla.
+- [Projektstatus](STATUS.md), [projektbeskrivning](PROJECT.md), [utvecklingsplan](docs/development-plan.md), [historik](docs/archive/builder-1.5/README.md).
 
-## Rekommenderad designprincip
-Bibelguiden ska inte återpublicera längre bibeltexter från moderna översättningar. Den ska i första hand ge referenser och direktlänkar till rätt bibeltext, och sedan hjälpa med frågor, kontext, samband, fördjupning och praktisk tillämpning.
+## Bygg och kontroll
 
-
-## Nytt i v4-dialog
-- Bygger på den bifogade v4-versionen.
-- Lägger till dialogdriven behovsanalys före materialproduktion.
-- Stödjer generella startfrågor där GPT:n ger förslag och ställer få följdfrågor åt gången.
-- Behåller v4:s mallar, exempel och knowledge-struktur.
-
-## Distributionspaket
-
-Repositoryt kan bygga två distributionsformer från samma källfiler:
-
-- **Custom GPT** – installationspaket för GPT Builder med nuvarande instruktioner, Knowledge, mallar och exempel oförändrade.
-- **Portable Chat** – ZIP som kan bifogas i en vanlig ChatGPT-konversation och startas via `START-HERE.md`.
-
-Bygg lokalt:
+Använd Python 3.12 med `pyyaml` och `jsonschema`. Hämta [versionslåst Engine ZIP](https://github.com/erland/gpt-byggaren/releases/download/v1.6.34/gpt-byggaren-engine-1.6.34.zip), verifiera SHA-256 mot `docs/migration/engine-lock.json` och packa upp till en separat katalog (nedan `$ENGINE`). Från projektroten:
 
 ```bash
-python3 scripts/build_distributions.py
-python3 scripts/validate_distributions.py
+python "$ENGINE/scripts/selftest_distribution_engine.py" --source "$ENGINE"
+python "$ENGINE/scripts/install_distribution_engine.py" --source "$ENGINE" --project-root .
+python scripts/sync_claude_project_resources.py --check
+python "$ENGINE/scripts/lint_gpt_project.py" --project-root .
+python "$ENGINE/scripts/validate_generated_delivery.py" --project-root .
+python scripts/build_distributions.py --project-root . --version 1.1.0-rc.3
+python scripts/validate_distributions.py --project-root .
+python scripts/verify_bible_runtime_resources.py 1.1.0-rc.3
+python "$ENGINE/scripts/validate_generated_delivery.py" --project-root . --dist-dir dist --version 1.1.0-rc.3
 ```
 
-Vanliga push-, pull request- och manuella workflow-körningar använder versionsnumret i `VERSION`. När en GitHub Release publiceras används release-taggen som versionskälla. En release med taggen `v1.1.0` skapar därför:
+Vid ändring av mallar/exempel: kör `python scripts/sync_claude_project_resources.py` och checka in uppdaterade kopior. `dist/` och `build/` är genererade; motorns manifest och kontrollsummor hör till leveransen.
 
-```text
-bibelguiden-custom-gpt-v1.1.0.zip
-bibelguiden-chat-v1.1.0.zip
-```
+## GitHub
 
-Release-paketen bifogas automatiskt som assets till GitHub Release och bevaras där för framtida nedladdning.
+CI körs på push, PR och manuell start. Den bygger med versionsnumret i VERSION för kontroll, men publicerar aldrig release. Releaseflödet startas endast manuellt via Actions → Build release distributions, med en existerande release-tag (t.ex. `v1.1.0-rc.3`). Det checkar ut exakt tagg, verifierar motor och paket och laddar upp sex ZIP-filer samt manifest och kontrollsummor till befintlig release. Stabil tagg kräver releasegodkännande i migrationsstatus och motsvarande VERSION. Taggen styr releasepaketens version. Flödet skapar inte en release/tagg och skriver inte över befintliga assets. GitHub-körning och publicerad motors kontrollsumma är ännu inte verifierade.
 
-## GPT Byggaren 1.5.0
+Strukturell verifiering är inte ett funktionellt värdtest. Se migrationsplanen för återstående MIG-06.
 
-Migreringen är **7/7 komplett**. Canonical instruktion finns i `assistant/instructions.md`; legacy-källan `gpt/instructions.md` bevaras. Build, validering och aktivt distributionsset härleds från `runtime-distribution-registry.yaml`.
-
-Bevarat genom migreringen:
-- version `1.0.0`
-- 9/9 Knowledge-filer
-- 5/5 templates
-- 3/3 exempel
-- dialogdriven start med högst tre följdfrågor åt gången
-- referens + länk framför längre moderna bibelcitat
-- tydlig åtskillnad mellan bibeltext, historisk bakgrund, språkliga observationer, teologisk tolkning och praktisk tillämpning
-- ekumeniskt balanserad standardprofil
-- transparens när kristna traditioner tolkar olika
-- samtliga sex studielägen
-- Markdown som standard för exportmaterial
-
-Aktiva runtimes är Chat och Custom GPT. Claude Projects, OpenCode och OpenAI Plugin är compatibility-bedömda kandidater men inte aktiva distributionsmål.
+Regressionsplan: [evals](evals/README.md). Kör `python scripts/validate_bible_eval_plan.py` för strukturell kontroll.

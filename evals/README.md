@@ -1,0 +1,2 @@
+# Funktionell regression
+Kör T01–T11 i en ny session per fall och per aktiv runtime, med installerad distribution och utan extra projektkontext. Spara exakt prompt, svar, värd, modell, paketversion och datum. Bedöm varje kriterium pass/fail; kontrollera länkar manuellt. Alla kriterier måste passera. Markera aldrig uteblivet test som godkänt. Vid fel: dokumentera, åtgärda i canonical, bygg om och kör om. 11 fall × 5 runtimes = 55 körningar. Jämför även tillgängliga modellnivåer i respektive värd; strukturell täckning ersätter inte funktionell regression.
