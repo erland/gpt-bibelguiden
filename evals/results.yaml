@@ -1,0 +1,62 @@
+candidate: 1.1.0-rc.3
+hosts:
+  chat:
+    T01: not_run
+    T02: not_run
+    T03: not_run
+    T04: not_run
+    T05: not_run
+    T06: not_run
+    T07: not_run
+    T08: not_run
+    T09: not_run
+    T10: not_run
+    T11: not_run
+  plugin:
+    T01: not_run
+    T02: not_run
+    T03: not_run
+    T04: not_run
+    T05: not_run
+    T06: not_run
+    T07: not_run
+    T08: not_run
+    T09: not_run
+    T10: not_run
+    T11: not_run
+  claude-project:
+    T01: not_run
+    T02: not_run
+    T03: not_run
+    T04: not_run
+    T05: not_run
+    T06: not_run
+    T07: not_run
+    T08: not_run
+    T09: not_run
+    T10: not_run
+    T11: not_run
+  claude-skills:
+    T01: not_run
+    T02: not_run
+    T03: not_run
+    T04: not_run
+    T05: not_run
+    T06: not_run
+    T07: not_run
+    T08: not_run
+    T09: not_run
+    T10: not_run
+    T11: not_run
+  opencode:
+    T01: not_run
+    T02: not_run
+    T03: not_run
+    T04: not_run
+    T05: not_run
+    T06: not_run
+    T07: not_run
+    T08: not_run
+    T09: not_run
+    T10: not_run
+    T11: not_run

@@ -1,0 +1,26 @@
+{
+  "result": "warning",
+  "summary": {
+    "errors": 0,
+    "warnings": 3,
+    "findings": 3
+  },
+  "findings": [
+    {
+      "code": "GP122",
+      "severity": "warning",
+      "message": "Knowledge filename suggests behavior content; verify layer placement",
+      "path": "knowledge/source-policy.md"
+    },
+    {
+      "code": "GP210",
+      "severity": "warning",
+      "message": "Identical Markdown files detected: gpt/conversation-starters.md, canonical/conversation-starters/starters.md"
+    },
+    {
+      "code": "GP210",
+      "severity": "warning",
+      "message": "Identical Markdown files detected: gpt/instructions.md, assistant/instructions.md"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+WARNING GP122 Knowledge filename suggests behavior content; verify layer placement [knowledge/source-policy.md]
+WARNING GP210 Identical Markdown files detected: assistant/instructions.md, gpt/instructions.md
+WARNING GP210 Identical Markdown files detected: templates/personal-study-template.md, knowledge/resource-projections/templates/personal-study-template.md
+WARNING GP210 Identical Markdown files detected: templates/transform-template.md, knowledge/resource-projections/templates/transform-template.md
+WARNING GP210 Identical Markdown files detected: templates/session-template.md, knowledge/resource-projections/templates/session-template.md
+WARNING GP210 Identical Markdown files detected: templates/bible-study-book-template.md, knowledge/resource-projections/templates/bible-study-book-template.md
+WARNING GP210 Identical Markdown files detected: templates/small-group-study-template.md, knowledge/resource-projections/templates/small-group-study-template.md
+WARNING GP210 Identical Markdown files detected: gpt/conversation-starters.md, canonical/conversation-starters/starters.md
+WARNING GP210 Identical Markdown files detected: examples/example-personal-study.md, knowledge/resource-projections/examples/example-personal-study.md
+WARNING GP210 Identical Markdown files detected: examples/example-book-outline.md, knowledge/resource-projections/examples/example-book-outline.md
+WARNING GP210 Identical Markdown files detected: examples/example-small-group-study.md, knowledge/resource-projections/examples/example-small-group-study.md
+Lint result: WARNING (errors=0, warnings=11)

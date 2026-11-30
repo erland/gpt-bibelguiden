@@ -1,0 +1,7 @@
+Installed scripts/build_distributions.py
+Installed scripts/lib/project_model.py
+Installed scripts/lib/canonical_skill_sources.py
+Installed scripts/lib/engine_package.py
+Installed scripts/lib/project_resource_audit.py
+Installed scripts/validate_distributions.py
+Installed scripts/validate_portable_skills.py

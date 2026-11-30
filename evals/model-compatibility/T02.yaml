@@ -1,0 +1,8 @@
+id: T02
+mode: personal
+prompt: Skapa en självstudie om Ps 23 för en nybörjare, 30 minuter.
+criteria:
+- observera, förstå, reflektera, tillämpa
+- journalfrågor, självtest och minnesvers som referens
+- ingen gruppdiskussion som huvudform
+status: not_run

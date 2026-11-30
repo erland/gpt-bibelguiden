@@ -1,0 +1,8 @@
+id: T07
+mode: dialog
+prompt: Jag vill skapa material om förlåtelse.
+criteria:
+- 2–5 konkreta upplägg
+- högst tre följdfrågor
+- inte ett färdigt helt studiematerial
+status: not_run

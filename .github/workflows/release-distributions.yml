@@ -1,0 +1,104 @@
+name: Build release distributions
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag (vMAJOR.MINOR.PATCH[-prerelease])
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: release-${{ inputs.tag }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      ENGINE_VERSION: '1.6.34'
+      ENGINE_SHA256: '75a1f20a1ef10e237d5f5061dba0964772d1e48a625f8302ba647a350d73c4ea'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Validate requested tag
+        id: version
+        env:
+          TAG: ${{ inputs.tag }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z]+([.-][0-9A-Za-z]+)*)?$ ]]; then
+            echo "Invalid release tag" >&2; exit 1
+          fi
+          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+      - name: Verify existing release and checked-out tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$(git rev-parse "refs/tags/$TAG^{commit}")"
+          gh release view "$TAG" --json tagName --jq .tagName | grep -Fx -- "$TAG"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: python -m pip install pyyaml jsonschema
+      - name: Require release readiness for stable tags
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          python - <<'PYTHON'
+          import os, pathlib, yaml
+          v = os.environ['RELEASE_VERSION']
+          status = yaml.safe_load(pathlib.Path('docs/migration/status.yaml').read_text())
+          if '-' not in v:
+              if status.get('release_ready') is not True or status['steps'].get('MIG-06') != 'complete':
+                  raise SystemExit('Stable release requires completed MIG-06 and release_ready=true')
+              if pathlib.Path('VERSION').read_text().strip() != v:
+                  raise SystemExit('VERSION must match stable release tag')
+          PYTHON
+      - name: Fetch and verify pinned engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/engine.zip"
+          curl --fail --location --retry 3 "https://github.com/erland/gpt-byggaren/releases/download/v${ENGINE_VERSION}/gpt-byggaren-engine-${ENGINE_VERSION}.zip" -o "$archive"
+          echo "$ENGINE_SHA256  $archive" | sha256sum -c -
+          unzip -q "$archive" -d "$RUNNER_TEMP/engine"
+          python "$RUNNER_TEMP/engine/scripts/selftest_distribution_engine.py" --source "$RUNNER_TEMP/engine"
+          python "$RUNNER_TEMP/engine/scripts/install_distribution_engine.py" --source "$RUNNER_TEMP/engine" --project-root .
+      - name: Check generated resource projections
+        run: python scripts/sync_claude_project_resources.py --check
+      - name: Validate source
+        run: |
+          python scripts/validate_bible_eval_plan.py
+          python "$RUNNER_TEMP/engine/scripts/lint_gpt_project.py" --project-root .
+          python "$RUNNER_TEMP/engine/scripts/validate_generated_delivery.py" --project-root .
+      - name: Build and validate distributions
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          python scripts/build_distributions.py --project-root . --version "$RELEASE_VERSION"
+          python scripts/validate_distributions.py --project-root .
+          python scripts/verify_bible_runtime_resources.py "$RELEASE_VERSION"
+          python "$RUNNER_TEMP/engine/scripts/validate_generated_delivery.py" --project-root . --dist-dir dist --version "$RELEASE_VERSION"
+      - name: Upload verified release artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+          files=()
+          for target in project chat plugin claude-project claude-skills opencode; do
+            file="dist/bibelguiden-${target}-${RELEASE_VERSION}.zip"
+            test -f "$file"
+            files+=("$file")
+          done
+          gh release upload "$TAG" "${files[@]}" dist/DELIVERY-MANIFEST.json dist/SHA256SUMS.txt

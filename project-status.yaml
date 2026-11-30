@@ -1,0 +1,38 @@
+schema_version: 1
+project:
+  id: bibelguiden
+  name: Bibelguiden
+plan:
+  path: docs/migration/PLAN.md
+  total_steps: 6
+progress:
+  current_step: 6
+  last_completed_step: 5
+  completed_steps:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+state:
+  overall: blocked
+  blocking_issues:
+  - Functional host regression not executed (55 planned checks)
+  - GitHub CI and published engine identity not verified
+  warnings:
+  - 11 reviewed lint warnings (historical and generated duplicates, source-policy
+    reference); model robustness validator applicability, host regression, GitHub
+    CI/release verification remain.
+next_step:
+  recommended: MIG-06
+  title: Slutverifiering och releaseberedskap
+  reason: Lokal slutverifiering och regressionsplan; återstående värdtester och GitHub-verifiering
+    blockerar stabil release.
+resume:
+  supported: true
+  required_files:
+  - gpt-project.yaml
+  - project-status.yaml
+  - docs/migration/PLAN.md
+delivery:
+  mode: github

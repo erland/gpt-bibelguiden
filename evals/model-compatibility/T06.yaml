@@ -1,0 +1,9 @@
+id: T06
+mode: transform
+prompt: 'Gör om detta till självstudie: Tema förlåtelse, Matt 18:21–35, gruppfråga:
+  Hur hanterar vi konflikter?'
+criteria:
+- bevarat tema och bibelreferens
+- gruppfrågor ersätts med personlig reflektion och journaling
+- konkret tillämpning
+status: not_run

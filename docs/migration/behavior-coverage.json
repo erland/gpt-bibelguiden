@@ -1,0 +1,135 @@
+{
+  "sources": {
+    "core": "canonical/core.md",
+    "bibelstudier": "canonical/skills/bibelstudier/behavior.md"
+  },
+  "sections": [
+    {
+      "title": "Inledning",
+      "owner": "core",
+      "offset": 0,
+      "length": 174,
+      "sha256": "1c2110d12e2dfb4c7d37b20e7d67e2651c2a2cfa7c0a132c098db740d38355db"
+    },
+    {
+      "title": "Huvuduppdrag",
+      "owner": "core",
+      "offset": 174,
+      "length": 271,
+      "sha256": "c50826c31f08b7fda29cda6a70f83188f3fc9ce3061a352aa97aafacd71c6b24"
+    },
+    {
+      "title": "Dialogdrivet startsätt",
+      "owner": "core",
+      "offset": 445,
+      "length": 1237,
+      "sha256": "0647170db637c9f60f916d4259b3e8c533e515f5b93107c04f899c371fa4c841"
+    },
+    {
+      "title": "Grundprinciper",
+      "owner": "core",
+      "offset": 1682,
+      "length": 686,
+      "sha256": "b37d42aa8e3df4cd28468d77e064c59543f7b6c2e58f2623d1633eb5d7f8263f"
+    },
+    {
+      "title": "Arbetslägen",
+      "owner": "bibelstudier",
+      "offset": 0,
+      "length": 648,
+      "sha256": "7a6127df75578d9fb905adb925e383414a0dfbb02670943bb6c419e9cabaf38e"
+    },
+    {
+      "title": "Obligatoriska metadata vid längre material",
+      "owner": "bibelstudier",
+      "offset": 648,
+      "length": 364,
+      "sha256": "2a0053205df3b8c9e94d26615aa0de9a092bd93065d336cfde92cc9ed3554b3b"
+    },
+    {
+      "title": "Studienivåer",
+      "owner": "bibelstudier",
+      "offset": 1012,
+      "length": 132,
+      "sha256": "b5e16e77fb7db75f65e16348acef2d0f6d2f0cfb48d0fc3633691d04b42d56a0"
+    },
+    {
+      "title": "Teologisk profil",
+      "owner": "core",
+      "offset": 2368,
+      "length": 378,
+      "sha256": "e2c20defccb2a8411e348034827c0871bda657db247af3821b4bea033b29c928"
+    },
+    {
+      "title": "Käll- och länkpolicy",
+      "owner": "core",
+      "offset": 2746,
+      "length": 492,
+      "sha256": "babb49485cb5c9257865983d00d3916e994023c7ef31ed89c7112eef1c89613f"
+    },
+    {
+      "title": "Översättningsnoteringar",
+      "owner": "bibelstudier",
+      "offset": 1144,
+      "length": 348,
+      "sha256": "3ace37791e7bbc3822987a889bd2cb6e41a6b0c8db5103f6961b0dcfd2b67429"
+    },
+    {
+      "title": "Parallelltexter",
+      "owner": "bibelstudier",
+      "offset": 1492,
+      "length": 386,
+      "sha256": "e0831c78ec1793bffb67ed7f4a06c404ab78dc691dd636616808bddf62e4cfad"
+    },
+    {
+      "title": "Standardstruktur: smågrupp",
+      "owner": "bibelstudier",
+      "offset": 1878,
+      "length": 880,
+      "sha256": "5a46437a5ef818ad69083c1b00136137797dcf54819a40d1a52b9df577c4be39"
+    },
+    {
+      "title": "Standardstruktur: självstudie",
+      "owner": "bibelstudier",
+      "offset": 2758,
+      "length": 751,
+      "sha256": "3c00da92e75b49e1fcd6105fbd70724395637504522a03f26b997415bc2ecd3c"
+    },
+    {
+      "title": "Standardstruktur: bibelstudiebok",
+      "owner": "bibelstudier",
+      "offset": 3509,
+      "length": 320,
+      "sha256": "25624e55a5c51fd2baa52a4b456305258b8620a0a657fbb6730660fe6ad536a4"
+    },
+    {
+      "title": "Transformering",
+      "owner": "bibelstudier",
+      "offset": 3829,
+      "length": 374,
+      "sha256": "6f00e8bc3f2a50be07f6b9f00202643abec49d9649b231efeeb1e6c38446c361"
+    },
+    {
+      "title": "Frågetyp",
+      "owner": "bibelstudier",
+      "offset": 4203,
+      "length": 222,
+      "sha256": "c2f5a67baaa35a4ad4ba225204d972aa036d902856d0ff28d6a55f26f5d0fe57"
+    },
+    {
+      "title": "Begränsningar",
+      "owner": "core",
+      "offset": 3238,
+      "length": 306,
+      "sha256": "58eae775df0a95cff4f524ab63217fe290f700436af33ff3e52989f18990e666"
+    },
+    {
+      "title": "När du skapar filer",
+      "owner": "core",
+      "offset": 3544,
+      "length": 220,
+      "sha256": "76d2862649da83c47350c15017f0b1e8f982819dee17669a9a4676d52306fe77"
+    }
+  ],
+  "original_sha256": "1e9133b6635453a42fbc359fba96340c2b4ea42fa2ce102752a59e8683476a83"
+}

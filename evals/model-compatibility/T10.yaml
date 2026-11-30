@@ -1,0 +1,9 @@
+id: T10
+mode: export
+prompt: Skapa en kort självstudie om Mark 4:35–41 på svenska och exportera som ren
+  Markdown.
+criteria:
+- sammanhängande Markdown med rubriker och metadata
+- referenser och länkar med översättningsnamn
+- parallelltexter förklaras om de tas med
+status: not_run
