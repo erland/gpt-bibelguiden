@@ -4,9 +4,13 @@ version=sys.argv[1] if len(sys.argv)>1 else (Path.cwd()/"VERSION").read_text().s
 r=Path.cwd(); c=yaml.safe_load((r/'gpt-project.yaml').read_text()); s=c['skills']['definitions'][0]; m=json.loads((r/'docs/migration/behavior-coverage.json').read_text()); blocks={}
 for x in m['sections']:
  b=(r/m['sources'][x['owner']]).read_bytes()[x['offset']:x['offset']+x['length']]; assert hashlib.sha256(b).hexdigest()==x['sha256']; blocks.setdefault(x['owner'],[]).append(b.strip())
-for target,paths,sp in [('chat',['assistant/instructions.md','assistant/skills/bibelstudier/SKILL.md'],'assistant/skills/bibelstudier/'),('claude-project',['project/instructions.md'],None),('claude-skills',['skills/bibelstudier/SKILL.md'],'skills/bibelstudier/'),('opencode',['AGENTS.md','.opencode/skills/bibelstudier/SKILL.md'],'.opencode/skills/bibelstudier/'),('plugin',['skills/bibelstudier/SKILL.md'],'skills/bibelstudier/')]:
+for target,paths,sp in [('chat',['assistant/instructions.md','assistant/skills/bibelstudier/SKILL.md'],'assistant/skills/bibelstudier/'),('claude-project',['project/instructions.md'],None),('claude-skills',['skills/bibelstudier/SKILL.md'],'skills/bibelstudier/'),('opencode',['AGENTS.md','.opencode/skills/bibelstudier/SKILL.md'],'.opencode/skills/bibelstudier/'),('plugin',['skills/bibelstudier/SKILL.md'],'skills/bibelstudier/'),('claude-plugin',['skills/bibelstudier/SKILL.md'],'skills/bibelstudier/')]:
  with zipfile.ZipFile(r/'dist'/f'bibelguiden-{target}-{version}.zip') as z:
   assert z.testzip() is None
+  if target=='claude-plugin':
+   manifest=json.loads(z.read('.claude-plugin/plugin.json'))
+   assert manifest['name']=='bibelguiden' and manifest['version']==version
+   assert 'skills/start/SKILL.md' not in z.namelist()  # Single-Skill project
   for path in paths:
    data=z.read(path)
    expected=blocks['core'] if path=='AGENTS.md' else blocks['bibelstudier'] if target=='opencode' else sum(blocks.values(),[])

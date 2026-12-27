@@ -173,6 +173,12 @@ runtime:
   primary: none
   custom_gpt:
     enabled: false
+  claude_plugin:
+    enabled: true
+    role: peer_distribution
+    mode: claude_plugin
+    templates:
+      readme: templates/README.claude-plugin.md.tpl
 build_system:
   build_script: scripts/build_distributions.py
   validation_script: scripts/validate_distributions.py
@@ -183,6 +189,7 @@ build_system:
   - claude_skills
   - opencode
   - plugin
+  - claude_plugin
   runtime_targets:
     chat:
       runtime_id: chatgpt_chat
@@ -214,6 +221,12 @@ build_system:
       builder: plugin
       artifact_type: plugin_zip
       filename_pattern: <project-id>-plugin-<version>.zip
+    claude_plugin:
+      builder: claude_plugin
+      runtime_key: claude_plugin
+      runtime_id: claude_plugin
+      artifact_type: claude_plugin_zip
+      filename_pattern: <project-id>-claude-plugin-<version>.zip
   output_root: dist
   working_root: build
   deterministic_zip: true
@@ -225,11 +238,24 @@ build_system:
   - .git/**
   - '**/__pycache__/**'
   - '**/.pytest_cache/**'
+  runtime_target_contract: 2
 release:
   version_file: VERSION
   preserve_current_version: true
-  current_version: 1.0.0
+  current_version: 1.3.0
 development:
   plan: docs/migration/PLAN.md
   status: project-status.yaml
   human_readable_status: STATUS.md
+build:
+  build_claude_plugin_zip: true
+runtime_parity:
+  registered_runtimes:
+  - chatgpt_chat
+  - openai_plugin
+  - claude_project
+  - claude_skills
+  - opencode
+  - claude_plugin
+engine:
+  enabled: false
