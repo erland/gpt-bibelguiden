@@ -1,17 +1,20 @@
 {
-  "version": "1.6.34",
-  "archive_sha256": "75a1f20a1ef10e237d5f5061dba0964772d1e48a625f8302ba647a350d73c4ea",
+  "version": "1.7.1",
+  "archive_sha256": "cb26023ee000660a1bbbc26c66fa7b1aa042dfcb4a2dc8aee0246d6a726bdba1",
   "files": {
-    "scripts/build_distributions.py": "31640d15d8a154d704866ef959133ec74e1a5a20b396fd1dbc2deab6f8ee6406",
-    "scripts/lib/project_model.py": "1e089aa576856ae0008af3c52b83add02c8a575c43e595cb482669312db8087a",
+    "scripts/build_distributions.py": "699b7261c1d56dfc4fd51ae23e04b0cb767e4676ade8fa8f8bc7a0a69e6cb389",
+    "scripts/lib/project_model.py": "875ba961f8840437f01736abb74b414baf3aa96ce376cf6953381a3f4ac617f7",
     "scripts/lib/canonical_skill_sources.py": "4d9d0c17ca9cbbe86367254aa0c9da8eb4a6111c7fac2751b3e0c3667c0fa4a9",
     "scripts/lib/engine_package.py": "5de660816236cf4dab7d5688f886ee90017d7ad756db9e0c261e5376d2598a79",
     "scripts/lib/project_resource_audit.py": "5356e814d8aa4a9480b619c05316e0641c403d534744138ccdef704ad18f8ba0",
-    "scripts/validate_distributions.py": "6cebde7ff3bb76b3188afdfda47ae700a9c472ef5291b40fee035c1e8c47cd9a",
+    "scripts/validate_distributions.py": "5c7d2d0d7d7f03aa85e280255248ed6b9b80edbd328edb8a12f951d5eb89fe2b",
     "scripts/validate_portable_skills.py": "35a67fe7852625b122e212cad6435ed7453d4428e13102da6c6d3ec4fc406290",
     "templates/START-HERE.chat.md.tpl": "843496700b9f88e484a0c01d353b77016ddb4c4eea5c3feae6e5b54944f1918e",
     "templates/README.plugin.md.tpl": "19f8612425f986a2369ac8179d3ecad9a35edf57bafc193a4237aefb62a9740e",
     "templates/README.claude.md.tpl": "063f6dbd7eb78ca18c4f086a1e11dde226b60a0c4b33ee42ba0a920fc9a4237d",
-    "templates/README.opencode.md.tpl": "e363fb4a16066895ea31c429b8be98769adc877a01958041ff68d8f8cc9d7271"
-  }
+    "templates/README.opencode.md.tpl": "e363fb4a16066895ea31c429b8be98769adc877a01958041ff68d8f8cc9d7271",
+    "scripts/validate_generated_delivery.py": "5d4944d9c82b76494168ac8f5fba3b5eea941ef2fc0f443ca43d010b92abd511",
+    "templates/README.claude-plugin.md.tpl": "3a418e20ca9b0a8ab957932d880fbcf2fe262acd6dccb4f948746c64ed2a648e"
+  },
+  "archive_digest_source": "GitHub release v1.7.1 asset digest (archive bytes not downloaded in this session)"
 }

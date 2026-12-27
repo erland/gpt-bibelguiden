@@ -17,17 +17,16 @@ progress:
 state:
   overall: blocked
   blocking_issues:
-  - Functional host regression not executed (55 planned checks)
-  - GitHub CI and published engine identity not verified
+  - Functional host regression not executed (66 planned checks)
+  - GitHub CI and release archive verification for engine 1.7.1 pending
   warnings:
-  - 11 reviewed lint warnings (historical and generated duplicates, source-policy
-    reference); model robustness validator applicability, host regression, GitHub
-    CI/release verification remain.
+  - Historical and generated duplicates; source-policy reference; host regression
+    and GitHub CI remain.
 next_step:
   recommended: MIG-06
   title: Slutverifiering och releaseberedskap
-  reason: Lokal slutverifiering och regressionsplan; återstående värdtester och GitHub-verifiering
-    blockerar stabil release.
+  reason: Kör 66 funktionella värdtester och verifiera GitHub CI före bedömning av
+    stabil release.
 resume:
   supported: true
   required_files:
